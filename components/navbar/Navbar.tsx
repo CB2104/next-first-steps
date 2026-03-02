@@ -1,0 +1,26 @@
+import { HomeIcon } from "@primer/octicons-react";
+import Link from "next/link";
+import { ActiveLink } from "@/components";
+
+const navItems = [
+  { path: "/about", text: "About" },
+  { path: "/contact", text: "Contact" },
+  { path: "/pricing", text: "Pricing" },
+];
+
+export const Navbar = () => {
+  return (
+    <nav className="flex bg-blue-950 bg-opacity-30 p-2 m-2 rounded">
+      <Link href={"/"} className="flex items-center">
+        <HomeIcon size={16} className="mr-1" />
+        <span>Home</span>
+      </Link>
+
+      <div className="flex flex-1"></div>
+
+      {navItems.map((navItem) => (
+        <ActiveLink key={navItem.path} {...navItem}/>
+      ))}
+    </nav>
+  );
+};
